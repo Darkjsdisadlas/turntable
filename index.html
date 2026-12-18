@@ -66,8 +66,81 @@ label.ck{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
 .item .c{font-size:12px;color:var(--dim)}
 .item .del{margin-left:auto;background:none;border:none;color:var(--dim);padding:4px 8px}
 .stat{font-size:12px;color:var(--gold);min-height:18px;margin:6px 0}
+.cblock{margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.crow{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}
+.crow input[type=range]{flex:1;accent-color:var(--acc)}
+.crow .n{min-width:30px;text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}
+.crow input[type=color]{width:46px;height:34px;padding:0;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:none;cursor:pointer}
+.crow .sw{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);flex:none}
 #toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-10px);background:rgba(20,24,48,.95);border:1px solid rgba(255,255,255,.16);padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:20;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== UI v2 ===== */
+:root{--glass:rgba(16,20,46,.58);--line:rgba(255,255,255,.13)}
+body::before{content:"";position:fixed;inset:-20%;pointer-events:none;background:radial-gradient(40% 35% at 20% 25%,rgba(120,100,255,.17),transparent 70%),radial-gradient(35% 40% at 80% 70%,rgba(60,180,255,.12),transparent 70%),radial-gradient(30% 30% at 60% 15%,rgba(255,120,200,.09),transparent 70%);animation:neb 40s ease-in-out infinite alternate}
+@keyframes neb{to{transform:translate3d(3%,2%,0) scale(1.08) rotate(3deg)}}
+.top{padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top))}
+.brand{font-size:17px;font-weight:800;letter-spacing:.02em;margin-right:8px}
+.brand::before{content:"✦";color:var(--gold);margin-right:6px;text-shadow:0 0 12px rgba(255,214,102,.8)}
+.brand b{background:linear-gradient(90deg,#ffd666,#ff9ad5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top input[type=text]{height:44px;padding:0 18px 0 44px;border-radius:99px;background:rgba(255,255,255,.07) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%239aa4cc' stroke-width='2' stroke-linecap='round'><circle cx='8' cy='8' r='6'/><path d='M13 13l4 4'/></svg>") no-repeat 16px center;border:1px solid var(--line);transition:.2s}
+.top input[type=text]:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(155,180,255,.15),0 0 28px rgba(155,180,255,.2)}
+.btn{border-radius:99px;padding:9px 16px;background:rgba(255,255,255,.07);border:1px solid var(--line);transition:.2s}
+.btn:hover{background:rgba(255,255,255,.15);box-shadow:0 0 18px rgba(155,180,255,.25);transform:translateY(-1px)}
+.btn.sm{padding:6px 13px;font-size:12.5px}
+#btnSearch{height:44px;padding:0 20px;background:linear-gradient(135deg,rgba(155,180,255,.38),rgba(201,168,255,.38));border-color:rgba(190,170,255,.55);font-weight:600}
+#btnMenu{width:44px;height:44px;padding:0;border-radius:50%;font-size:17px}
+.bottom{left:50%;right:auto;transform:translateX(-50%);width:min(780px,calc(100vw - 24px));bottom:max(12px,env(safe-area-inset-bottom));padding:16px 18px 14px;border-radius:24px;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--line);box-shadow:0 12px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+.meta{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+#thumb{width:54px;height:54px;border-radius:14px;object-fit:cover;flex:none;box-shadow:0 0 22px rgba(155,180,255,.4)}
+#thumb[hidden]{display:none}
+.mt{min-width:0;flex:1}
+.title{display:block;margin:0;font-size:16px;font-weight:700}
+#title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hlInfo{display:block;font-size:12px;margin-top:3px;color:var(--gold)}
+.chip{flex:none;padding:5px 13px;font-size:12px;font-weight:600;background:rgba(255,255,255,.06);box-shadow:0 0 16px -5px currentColor}
+.prog{display:flex;align-items:center;gap:10px}
+.bar{height:26px}
+.bar .track{top:10px;height:6px;border-radius:3px;background:rgba(255,255,255,.12)}
+.bar .hl{top:8px;height:10px;border-radius:5px}
+.bar .fill{top:10px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc),#fff);box-shadow:0 0 12px rgba(155,180,255,.6)}
+.bar .knob{top:6px;width:14px;height:14px;margin-left:-7px;box-shadow:0 0 12px #fff,0 0 4px #fff}
+.ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.play{width:52px;height:52px;font-size:18px;color:#0a0c1e;border:none;background:linear-gradient(135deg,#9bb4ff,#d3a8ff);box-shadow:0 0 26px rgba(155,180,255,.55);transition:.2s}
+.play:hover{transform:scale(1.07);box-shadow:0 0 36px rgba(190,170,255,.8)}
+.tg{cursor:pointer}
+.tg input{display:none}
+.tg span{display:inline-block;padding:6px 12px;border-radius:99px;font-size:12.5px;border:1px solid var(--line);color:var(--dim);background:rgba(255,255,255,.04);transition:.2s}
+.tg input:checked+span{color:#fff;background:rgba(155,180,255,.22);border-color:rgba(155,180,255,.6);box-shadow:0 0 14px rgba(155,180,255,.3)}
+.sp{flex:1}
+#ytwrap{bottom:210px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+@media(max-width:700px){#ytwrap{top:70px;bottom:auto;right:8px;width:240px;height:135px}.sp{display:none}}
+#hero{position:fixed;left:50%;top:62%;transform:translateX(-50%);z-index:3;text-align:center;width:min(640px,92vw)}
+#hero p{margin:0 0 14px;color:var(--dim);font-size:14px}
+.sugg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.sugg button{padding:8px 15px;border-radius:99px;font-size:13px;background:rgba(255,255,255,.06);border:1px solid var(--line);transition:.2s}
+.sugg button:hover{background:rgba(155,180,255,.2);border-color:rgba(155,180,255,.6);box-shadow:0 0 18px rgba(155,180,255,.3);transform:translateY(-2px)}
+#drawer{background:rgba(10,12,30,.84);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border-left:1px solid var(--line);box-shadow:-20px 0 60px rgba(0,0,0,.45)}
+.tabs{padding:14px;gap:6px;overflow-x:auto}
+.tabs button{border-radius:99px;padding:8px 14px;font-size:13px;white-space:nowrap;transition:.2s}
+.tabs button.on{background:linear-gradient(135deg,rgba(155,180,255,.3),rgba(201,168,255,.3));color:#fff;box-shadow:0 0 16px rgba(155,180,255,.25)}
+.pane h3{display:flex;align-items:center;gap:8px;font-size:16px;margin-bottom:8px}
+.pane h3::before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(var(--gold),#ff9ad5)}
+.pane textarea,.pane input[type=text],.pane input[type=password]{border-radius:12px;background:rgba(255,255,255,.05);transition:.2s}
+.pane textarea:focus,.pane input[type=text]:focus,.pane input[type=password]:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(155,180,255,.15)}
+.item{padding:10px;border:1px solid transparent;transition:.2s}
+.item:hover{background:rgba(255,255,255,.07);border-color:var(--line)}
+#toast{border-radius:99px;padding:11px 20px;box-shadow:0 8px 30px rgba(0,0,0,.5);backdrop-filter:blur(12px)}
+#ytwrap.novid{opacity:0;pointer-events:none}
+@media(max-width:560px){
+  .bottom{padding:14px}.meta{gap:10px}
+  .top{gap:6px;padding:12px}
+  .top input[type=text]{min-width:0;padding-left:38px;background-position:13px center}
+  #btnSearch,#btnMenu{flex:none;white-space:nowrap}
+  #btnSearch{padding:0 14px}
+  .tg span{padding:5px 10px;font-size:12px}
+  .ctrl{gap:6px}
+}
 </style>
 </head>
 <body>
@@ -80,22 +153,36 @@ label.ck{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
   <button class="btn" id="btnMenu" title="가사 · 보관함 · 설정">☰</button>
 </div>
 
-<div id="ytwrap"><div id="yt"></div></div>
+<div id="ytwrap" class="novid"><div id="yt"></div></div>
+
+<div id="hero">
+  <p>곡 이름을 검색하거나 유튜브 링크를 붙여넣어 보세요</p>
+  <div class="sugg">
+    <button data-q="아이유 밤편지">아이유 · 밤편지</button>
+    <button data-q="Coldplay Yellow">Coldplay · Yellow</button>
+    <button data-q="BTS Spring Day">BTS · Spring Day</button>
+    <button data-q="Billie Eilish Ocean Eyes">Billie Eilish · Ocean Eyes</button>
+  </div>
+</div>
 
 <div class="bottom">
-  <div class="title"><span id="title">재생 중인 곡 없음</span><span class="chip" id="moodChip">몽환</span></div>
-  <div class="row">
-    <button class="play" id="btnPlay">▶</button>
+  <div class="meta">
+    <img id="thumb" alt="" hidden>
+    <div class="mt"><div class="title"><span id="title">재생 중인 곡 없음</span></div><span id="hlInfo">하이라이트: 가사를 불러오면 분석해요</span></div>
+    <span class="chip" id="moodChip">몽환</span>
+  </div>
+  <div class="prog">
     <span class="time" id="tNow">0:00</span>
     <div class="bar" id="bar"><i class="track"></i><i class="hl" id="hlBand" style="display:none"></i><i class="fill" id="fill"></i><i class="knob" id="knob"></i></div>
     <span class="time" id="tDur">0:00</span>
   </div>
-  <div class="row">
-    <span id="hlInfo">하이라이트: 가사를 불러오면 분석해요</span>
-    <button class="btn sm" id="btnHL">하이라이트로 이동</button>
-    <label class="ck"><input type="checkbox" id="optLoop"> 구간 반복</label>
-    <label class="ck"><input type="checkbox" id="optJump" checked> 시작 시 하이라이트부터</label>
-    <label class="ck"><input type="checkbox" id="optObj" checked> 장면 효과</label>
+  <div class="ctrl">
+    <button class="play" id="btnPlay">▶</button>
+    <button class="btn sm" id="btnHL">✦ 하이라이트로</button>
+    <label class="tg"><input type="checkbox" id="optLoop"><span>구간 반복</span></label>
+    <label class="tg"><input type="checkbox" id="optJump" checked><span>하이라이트부터 시작</span></label>
+    <label class="tg"><input type="checkbox" id="optObj" checked><span>장면 효과</span></label>
+    <span class="sp"></span>
     <button class="btn sm" id="btnSave">☆ 보관</button>
     <button class="btn sm" id="btnVid">📺 영상 끄기</button>
   </div>
@@ -105,6 +192,7 @@ label.ck{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
   <div class="tabs">
     <button data-tab="results">검색</button>
     <button data-tab="lyrics">가사</button>
+    <button data-tab="color">색상</button>
     <button data-tab="lib">보관함</button>
     <button data-tab="set">설정</button>
     <button class="x" id="btnClose">✕</button>
@@ -133,6 +221,13 @@ label.ck{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
       <span style="font-size:12px;color:var(--dim)">가사가 빠르면 +, 느리면 −</span>
     </div>
     <div class="stat" id="lrcStatus"></div>
+  </section>
+
+  <section class="pane" id="tab-color" hidden>
+    <h3>색상 설정</h3>
+    <p>각 항목의 색을 RGB 슬라이더, 색 선택기, 또는 #코드로 정할 수 있어요. 값을 바꾸면 바로 적용되고, "직접 지정"을 끄면 노래 분위기에 맞는 색으로 돌아가요.</p>
+    <div id="colorBox"></div>
+    <div class="btns"><button class="btn sm" id="btnColorReset">모두 분위기 색으로 되돌리기</button></div>
   </section>
 
   <section class="pane" id="tab-lib" hidden>
@@ -192,6 +287,9 @@ const KW={
 
 /* ---------- 상태 ---------- */
 const cfg=Object.assign({key:'',ai:''},store.get('cfg',{}));
+const CDEF=()=>({text:{on:false,hex:'#9bb4ff'},obj:{on:false,hex:'#ffd666'},bg:{on:false,hex:'#ffffff'}});
+const C=CDEF();
+{const sv=store.get('colors',{});for(const k in C)if(sv[k]&&/^#[0-9a-f]{6}$/i.test(sv[k].hex||''))C[k]={on:!!sv[k].on,hex:sv[k].hex}}
 const S={player:null,ready:false,queued:null,vid:null,title:'',titleHint:'',dur:0,now:0,playing:false,
   lines:[],offset:0,moodKey:'dreamy',mood:MOODS.dreamy,moodSrc:'기본',hl:null,
   pendingInit:false,jumpOnce:false,shown:undefined,shownEmph:false,tsize:2,tcx:0,tcy:0,lineToken:0,order:[]};
@@ -254,7 +352,7 @@ function analyzeMood(lines,title){
 }
 function setMood(key,src){
   S.moodKey=key;S.mood=MOODS[key];S.moodSrc=src||'규칙';
-  const c=S.mood.colors[0];
+  const c=C.text.on?C.text.hex:S.mood.colors[0];
   $('#moodChip').textContent=S.mood.name+' · '+S.moodSrc;
   $('#moodChip').style.color=c;
   const [r,g,b]=hexRgb(c);
@@ -367,6 +465,7 @@ if(location.protocol==='file:')setTimeout(()=>toast('파일을 직접 열면 유
 
 function loadVideo(id,o={}){
   S.vid=id;S.titleHint=o.title||'';S.title='';S.pendingInit=true;S.jumpOnce=true;
+  {const th=$('#thumb');th.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';th.hidden=false;$('#hero').style.display='none';$('#ytwrap').classList.remove('novid')}
   S.lines=[];S.hl=null;S.dur=0;S.now=0;S.offset=0;S.curIdx=-1;S.shown=undefined;S.gapInHL=false;S.scene=null;
   $('#offVal').textContent='0.0s';$('#lrcText').value='';$('#lrcStatus').textContent='';
   $('#title').textContent=S.titleHint||'불러오는 중…';
@@ -433,6 +532,7 @@ let P=[],time=0,DPR=1;
 const sprites=new Map();
 function sprite(col){
   let c=sprites.get(col);if(c)return c;
+  if(sprites.size>150)sprites.clear();
   c=document.createElement('canvas');c.width=c.height=64;
   const g=c.getContext('2d'),[r,gg,b]=hexRgb(col);
   const gr=g.createRadialGradient(32,32,0,32,32,32);
@@ -619,7 +719,7 @@ function buildTargets(text,emph){
     fs*=.9;
   }
   octx.textAlign='center';octx.textBaseline='middle';octx.fillStyle='#fff';
-  const cy=hasObj?H*.7:H*.42,total=lines.length*lh,y0=cy-total/2+lh/2;
+  const cy=hasObj?H*.64:H*.42,total=lines.length*lh,y0=cy-total/2+lh/2;
   lines.forEach((ln,i)=>octx.fillText(ln,W/2,y0+i*lh));
   const by=Math.max(0,Math.floor(cy-total/2-fs)),bh=Math.min(H-by,Math.ceil(total+fs*2));
   const img=octx.getImageData(0,by,W,bh).data;
@@ -685,7 +785,10 @@ function draw(){
   ctx.clearRect(0,0,W,H);
   ctx.globalCompositeOperation='lighter';
   for(const p of P){
-    const col=p.obj&&p.oc?p.oc:pal[p.ci%pal.length];
+    let col;
+    if(p.obj)col=C.obj.on?C.obj.hex:(p.oc||pal[p.ci%pal.length]);
+    else if(p.hasT)col=C.text.on?C.text.hex:pal[p.ci%pal.length];
+    else col=C.bg.on?C.bg.hex:pal[p.ci%pal.length];
     let tw=p.hasT?.88+.12*Math.sin(time*M.twinkle+p.ph*3):.65+.35*Math.sin(time*M.twinkle+p.ph*3);
     if(M.flicker&&Math.random()<.004)tw=.1;
     const a=Math.min(1,p.al*tw);
@@ -699,6 +802,14 @@ function draw(){
     }
   }
   ctx.globalAlpha=1;
+  if(!S.sh&&time>(S.nextSh||3)){S.sh={x:W*(.3+rnd()*.7),y:rnd()*H*.35,vx:-(420+rnd()*260),vy:200+rnd()*120,a:1};S.nextSh=time+6+rnd()*9}
+  if(S.sh){
+    const s=S.sh,dt=1/60;s.x+=s.vx*dt;s.y+=s.vy*dt;s.a-=dt*.7;
+    if(s.a<=0||s.x<-100||s.y>H)S.sh=null;
+    else{const tx=s.x-s.vx*.12,ty=s.y-s.vy*.12,g=ctx.createLinearGradient(s.x,s.y,tx,ty);
+      g.addColorStop(0,`rgba(255,255,255,${s.a})`);g.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.strokeStyle=g;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(tx,ty);ctx.stroke()}
+  }
 }
 
 /* ---------- 메인 루프 ---------- */
@@ -785,6 +896,46 @@ $('#btnSave').onclick=()=>{
   const lib=store.get('lib',[]).filter(x=>x.id!==S.vid);
   lib.unshift({id:S.vid,title:S.title||S.vid});store.set('lib',lib);toast('보관함에 저장했어요');
 };
+const colorPaints=[];
+function glow(){
+  const c=C.text.on?C.text.hex:S.mood.colors[0],[r,g,b]=hexRgb(c);
+  document.body.style.background=`radial-gradient(ellipse at 50% 40%,rgba(${r},${g},${b},.13),#04050d 65%)`;
+  $('#moodChip').style.color=c;
+}
+function buildColorUI(){
+  const box=$('#colorBox');box.textContent='';
+  const defs=[['text','글씨 별 색'],['obj','사물 별 색 (달, 하트 등)'],['bg','배경 별 색']];
+  const toHex=(r,g,b)=>'#'+[r,g,b].map(v=>clamp(v|0,0,255).toString(16).padStart(2,'0')).join('');
+  for(const [key,label] of defs){
+    const d=document.createElement('div');d.className='cblock';
+    d.innerHTML=`<div class="crow"><b>${label}</b><label class="ck" style="margin-left:auto"><input type="checkbox" data-k="on"> 직접 지정</label></div>
+<div class="crow"><span class="sw" data-k="sw"></span><input type="color" data-k="pick"><input type="text" data-k="hex" maxlength="7" placeholder="#rrggbb" style="max-width:110px"></div>
+<div class="crow">R<input type="range" min="0" max="255" data-k="r"><span class="n" data-k="rn"></span></div>
+<div class="crow">G<input type="range" min="0" max="255" data-k="g"><span class="n" data-k="gn"></span></div>
+<div class="crow">B<input type="range" min="0" max="255" data-k="b"><span class="n" data-k="bn"></span></div>`;
+    box.appendChild(d);
+    const q=k=>d.querySelector(`[data-k="${k}"]`);
+    const paint=()=>{
+      const hex=C[key].hex,[r,g,b]=hexRgb(hex);
+      q('pick').value=hex;q('hex').value=hex;q('sw').style.background=hex;
+      q('r').value=r;q('g').value=g;q('b').value=b;
+      q('rn').textContent=r;q('gn').textContent=g;q('bn').textContent=b;
+      q('on').checked=C[key].on;
+    };
+    const save=()=>{store.set('colors',C);if(key==='text')glow()};
+    const commit=hex=>{C[key].hex=hex.toLowerCase();C[key].on=true;save();paint()};
+    q('pick').oninput=e=>commit(e.target.value);
+    q('hex').onchange=e=>{let v=e.target.value.trim();if(v[0]!=='#')v='#'+v;/^#[0-9a-fA-F]{6}$/.test(v)?commit(v):paint()};
+    ['r','g','b'].forEach(c=>q(c).oninput=()=>commit(toHex(+q('r').value,+q('g').value,+q('b').value)));
+    q('on').onchange=e=>{C[key].on=e.target.checked;save();paint()};
+    colorPaints.push(paint);paint();
+  }
+}
+buildColorUI();
+$('#btnColorReset').onclick=()=>{
+  const d=CDEF();for(const k in C)C[k]=d[k];
+  store.set('colors',C);colorPaints.forEach(f=>f());glow();toast('분위기 색으로 되돌렸어요');
+};
 function setVid(show){
   $('#ytwrap').classList.toggle('hide',!show);
   $('#btnVid').textContent=show?'📺 영상 끄기':'📺 영상 켜기';
@@ -814,6 +965,7 @@ $('#cfgKey').value=cfg.key;$('#cfgAi').value=cfg.ai;
 $('#btnCfg').onclick=()=>{cfg.key=$('#cfgKey').value.trim();cfg.ai=$('#cfgAi').value.trim();store.set('cfg',cfg);toast('저장했어요')};
 addEventListener('resize',resize);
 $('#optObj').onchange=()=>{S.shown=undefined};
+$$('#hero [data-q]').forEach(b=>b.onclick=()=>{$('#q').value=b.dataset.q;doSearch()});
 
 resize();setMood('dreamy','기본');renderLib();
 requestAnimationFrame(frame);
